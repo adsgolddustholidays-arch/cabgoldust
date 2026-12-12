@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Gold Dust Holidays – Kashmir Cab Enquiry Received</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FCE7EE">
+
+  <!-- Inline Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FADAE5'/%3E%3Cpath d='M12 46L25 22l9 14 7-9 11 19H12z' fill='none' stroke='%231B6E9E' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23C93A60'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body class="ty-body">
+  <main class="ty-page">
+    <div class="ty-bg">
+      <picture>
+        <source srcset="assets/images/hero-snow-road.webp" type="image/webp">
+        <img src="assets/images/hero-snow-road.jpg" alt="Kashmir snowy mountain highway" class="ty-bg-img" width="1024" height="576">
+      </picture>
+      <div class="ty-overlay"></div>
+    </div>
+
+    <div class="container ty-container">
+      <a href="index.html" class="brand-logo ty-logo" aria-label="Gold Dust Holidays Home">
+        <img src="assets/images/logo.png" alt="Gold Dust Holidays" class="brand-logo-img" width="434" height="303">
+      </a>
+
+      <div class="ty-card">
+        <div class="bp-header ty-card-header">
+          <span class="bp-kicker">KASHMIR TRIP PASS · CONFIRMED</span>
+          <h1 class="ty-title">Thank You! Enquiry <em>Received</em></h1>
+        </div>
+
+        <div class="bp-route">
+          <div class="bp-stop">
+            <span class="bp-code">SXR</span>
+            <span class="bp-city">Srinagar Airport</span>
+          </div>
+          <div class="bp-track" aria-hidden="true">
+            <span class="bp-dash"></span>
+          </div>
+          <div class="bp-stop bp-stop-right">
+            <span class="bp-code">J&amp;K</span>
+            <span class="bp-city">Gulmarg · Pahalgam</span>
+          </div>
+        </div>
+
+        <div class="bp-tear" aria-hidden="true"></div>
+
+        <div class="ty-card-body">
+          <div class="ty-status-pill">
+            <span class="ty-check" aria-hidden="true">✓</span>
+            <span>Sent to our team — we'll call you back within 30 minutes.</span>
+          </div>
+
+          <div class="ty-summary" id="tySummary" aria-live="polite"></div>
+
+          <div class="ty-redirect-box" id="tyCountdownBox">
+            <p class="ty-redirect-text">Opening WhatsApp with your trip details in <strong id="tyTimer">4</strong>s…</p>
+            <button type="button" class="ty-cancel-btn" id="tyCancelRedirect">Stay on this page</button>
+          </div>
+
+          <div class="ty-actions">
+            <a href="https://wa.me/918493907781" id="tyWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg btn-block">
+              Continue to WhatsApp →
+            </a>
+            <a href="index.html" class="btn btn-dark btn-lg btn-block">← Back to Home</a>
+          </div>
+
+          <p class="bp-talk-note ty-talk">
+            Need urgent pickup?
+            <a href="tel:+918493907781" class="bp-talk-phone">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              +91 84939 07781
+            </a>
+            <span>· 24×7 Support</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var DEFAULT_WA = 'https://wa.me/918493907781';
+      var summaryEl = document.getElementById('tySummary');
+      var waBtn = document.getElementById('tyWhatsappBtn');
+      var timerEl = document.getElementById('tyTimer');
+      var countdownBox = document.getElementById('tyCountdownBox');
+      var cancelBtn = document.getElementById('tyCancelRedirect');
+
+      var data = null;
+      try {
+        var raw = sessionStorage.getItem('gdhLastEnquiry');
+        if (raw) data = JSON.parse(raw);
+      } catch (e) {
+        data = null;
+      }
+
+      var targetWaUrl = (data && data.whatsappUrl) ? data.whatsappUrl : DEFAULT_WA;
+      if (waBtn) waBtn.href = targetWaUrl;
+
+      if (summaryEl && data) {
+        var rows = [
+          ['Name', data.name],
+          ['Phone', data.phone ? '+91 ' + data.phone : ''],
+          ['Vehicle', data.vehicle],
+          ['Passengers', data.passengers],
+          ['Travel Date', data.travelDate],
+          ['Email', data.email]
+        ].filter(function (pair) { return Boolean(pair[1]); });
+
+        if (rows.length) {
+          summaryEl.innerHTML = rows.map(function (pair) {
+            var row = document.createElement('div');
+            row.className = 'ty-row';
+            var k = document.createElement('span');
+            k.className = 'ty-key';
+            k.textContent = pair[0];
+            var v = document.createElement('strong');
+            v.className = 'ty-val';
+            v.textContent = pair[1];
+            row.appendChild(k);
+            row.appendChild(v);
+            return row.outerHTML;
+          }).join('');
+        }
+      } else if (summaryEl) {
+        summaryEl.style.display = 'none';
+      }
+
+      var seconds = 4;
+      var cancelled = false;
+      var intervalId = null;
+
+      if (data && data.whatsappUrl) {
+        intervalId = setInterval(function () {
+          if (cancelled) return;
+          seconds -= 1;
+          if (timerEl) timerEl.textContent = String(Math.max(0, seconds));
+          if (seconds <= 0) {
+            clearInterval(intervalId);
+            if (countdownBox) {
+              countdownBox.innerHTML = '<p class="ty-redirect-text">Redirected to WhatsApp. If it did not open, click below.</p>';
+            }
+            window.location.href = targetWaUrl;
+          }
+        }, 1000);
+      } else if (countdownBox) {
+        countdownBox.style.display = 'none';
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', function () {
+          cancelled = true;
+          if (intervalId) clearInterval(intervalId);
+          if (countdownBox) countdownBox.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
